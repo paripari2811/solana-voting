@@ -1,0 +1,20 @@
+[package]
+name = "voting-pinocchio"
+version = "0.1.0"
+description = "Pinocchio voting program (lightweight, zero-copy)"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+no-entrypoint = []
+
+[dependencies]
+pinocchio = "0.7"
+pinocchio-system = "0.4"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
